@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ─── Custom Theme Tokens ───────────────────────────────────────────── */
+@theme {
+  /* Colors */
+  --color-canvas: #E8F1E9;
+  --color-surface: #F6FAF6;
+  --color-accent-coral: #F38B7D;
+  --color-accent-coral-hover: #ef7a6c;
+  --color-accent-teal: #29B4A3;
+  --color-teal-light: #48C4B7;
+  --color-ink: #452846;
+  --color-muted: #95A399;
+  --color-border-soft: #E8F1E9;
+  --color-white: #FFFFFF;
+
+  /* Dark theme colors */
+  --color-canvas-dark: #1A1220;
+  --color-surface-dark: #241B2E;
+  --color-ink-dark: #F0E8F2;
+  --color-muted-dark: #8A7E8C;
+  --color-border-dark: #3A2D44;
+  --color-card-dark: #2E2238;
+
+  /* Font family */
+  --font-sans: 'Poppins', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+  /* Border radius */
+  --radius-card: 40px;
+  --radius-btn: 9999px;
+  --radius-feature: 24px;
+  --radius-input: 14px;
+}
+
+/* ─── Base Styles ────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  /* Dark mode body */
+  .dark body {
+    background-color: var(--color-canvas-dark);
+    color: var(--color-ink-dark);
+  }
+}
+
+/* ─── Utility Classes ────────────────────────────────────────────────── */
+@layer utilities {
+  .glass-nav {
+    background-color: rgba(246, 250, 246, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1.5px solid rgba(255, 255, 255, 0.6);
+  }
+
+  .dark .glass-nav {
+    background-color: rgba(36, 27, 46, 0.8);
+    border-color: rgba(58, 45, 68, 0.6);
+  }
+}

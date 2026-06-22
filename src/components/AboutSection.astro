@@ -1,0 +1,175 @@
+---
+import { cn } from '@/lib/cn';
+import AnimateIn from './ui/AnimateIn.tsx';
+import { StaggerContainer, StaggerItem } from './ui/StaggerChildren.tsx';
+---
+
+<section
+  id="about"
+  class={cn(
+    'px-4 sm:px-6 lg:px-8 pb-16',
+    'flex justify-center',
+    'bg-canvas dark:bg-canvas-dark',
+    'transition-colors duration-500'
+  )}
+>
+  <div
+    class={cn(
+      'w-full max-w-[1280px]',
+      'bg-surface dark:bg-surface-dark',
+      'border-2 border-white dark:border-border-dark',
+      'rounded-[40px] sm:rounded-[28px] lg:rounded-[40px]',
+      'p-8 sm:p-10 lg:p-20',
+      'transition-colors duration-500'
+    )}
+  >
+    <!-- Section header -->
+    <AnimateIn client:load preset="fadeUp" className="text-center max-w-[560px] mx-auto mb-14">
+      <span
+        class={cn(
+          'inline-block text-xs font-semibold uppercase tracking-[2px]',
+          'text-accent-teal bg-accent-teal/10',
+          'px-4 py-1.5 rounded-btn mb-5'
+        )}
+      >
+        About Us
+      </span>
+      <h2 class="text-3xl sm:text-[34px] lg:text-[42px] font-bold leading-[1.15] tracking-[-0.8px] mb-4">
+        <span class="text-ink dark:text-ink-dark">Why Choose</span>
+        <span class="text-accent-teal"> Rooted?</span>
+      </h2>
+      <p class="text-base leading-relaxed text-muted dark:text-muted-dark">
+        We believe in delivering the freshest, most wholesome produce straight
+        from our garden to your table — no middlemen, no compromises.
+      </p>
+    </AnimateIn>
+
+    <!-- Feature cards grid -->
+    <StaggerContainer client:load className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-7 mb-14">
+      <StaggerItem>
+        <div
+          class={cn(
+            'bg-white dark:bg-card-dark',
+            'border-[1.5px] border-border-soft dark:border-border-dark',
+            'rounded-feature p-8 text-center',
+            'transition-all duration-300 hover:-translate-y-1 hover:border-accent-teal/40'
+          )}
+        >
+          <div class="w-14 h-14 rounded-2xl bg-accent-teal/10 flex items-center justify-center mx-auto mb-5">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 3C14 3 6 8 6 15C6 19.4 9.6 23 14 23C18.4 23 22 19.4 22 15C22 8 14 3 14 3Z" fill="#29B4A3" opacity="0.2"/>
+              <path d="M14 3C14 3 6 8 6 15C6 19.4 9.6 23 14 23C18.4 23 22 19.4 22 15C22 8 14 3 14 3Z" stroke="#29B4A3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M14 23V12" stroke="#29B4A3" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14 16C14 16 10 13 10 10" stroke="#29B4A3" stroke-width="2" stroke-linecap="round"/>
+              <path d="M14 14C14 14 18 11 18 8" stroke="#29B4A3" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ink dark:text-ink-dark mb-2.5">Garden Fresh</h3>
+          <p class="text-sm leading-relaxed text-muted dark:text-muted-dark">
+            Every item is harvested at peak ripeness from our own garden, ensuring
+            maximum flavor and nutrition for your family.
+          </p>
+        </div>
+      </StaggerItem>
+
+      <StaggerItem>
+        <div
+          class={cn(
+            'bg-white dark:bg-card-dark',
+            'border-[1.5px] border-border-soft dark:border-border-dark',
+            'rounded-feature p-8 text-center',
+            'transition-all duration-300 hover:-translate-y-1 hover:border-accent-coral/40'
+          )}
+        >
+          <div class="w-14 h-14 rounded-2xl bg-accent-coral/10 flex items-center justify-center mx-auto mb-5">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="14" cy="14" r="10" fill="#F38B7D" opacity="0.2"/>
+              <circle cx="14" cy="14" r="10" stroke="#F38B7D" stroke-width="2"/>
+              <path d="M9 14L12.5 17.5L19 11" stroke="#F38B7D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ink dark:text-ink-dark mb-2.5">100% Organic</h3>
+          <p class="text-sm leading-relaxed text-muted dark:text-muted-dark">
+            No pesticides, no synthetic fertilizers. We use natural composting and
+            companion planting to grow healthy produce.
+          </p>
+        </div>
+      </StaggerItem>
+
+      <StaggerItem>
+        <div
+          class={cn(
+            'bg-white dark:bg-card-dark',
+            'border-[1.5px] border-border-soft dark:border-border-dark',
+            'rounded-feature p-8 text-center',
+            'transition-all duration-300 hover:-translate-y-1 hover:border-ink/30'
+          )}
+        >
+          <div class="w-14 h-14 rounded-2xl bg-ink/8 flex items-center justify-center mx-auto mb-5">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="8" width="20" height="14" rx="3" fill="#452846" opacity="0.12"/>
+              <rect x="4" y="8" width="20" height="14" rx="3" stroke="#452846" stroke-width="2"/>
+              <path d="M4 12H24" stroke="#452846" stroke-width="2"/>
+              <path d="M9 17H13" stroke="#452846" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ink dark:text-ink-dark mb-2.5">Daily Delivery</h3>
+          <p class="text-sm leading-relaxed text-muted dark:text-muted-dark">
+            We deliver every day so you always have the freshest produce on your
+            doorstep — rain or shine, we've got you covered.
+          </p>
+        </div>
+      </StaggerItem>
+
+      <StaggerItem>
+        <div
+          class={cn(
+            'bg-white dark:bg-card-dark',
+            'border-[1.5px] border-border-soft dark:border-border-dark',
+            'rounded-feature p-8 text-center',
+            'transition-all duration-300 hover:-translate-y-1 hover:border-accent-teal/40'
+          )}
+        >
+          <div class="w-14 h-14 rounded-2xl bg-accent-teal/10 flex items-center justify-center mx-auto mb-5">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M14 4L17 10H24L18.5 14.5L20.5 21L14 17L7.5 21L9.5 14.5L4 10H11L14 4Z" fill="#29B4A3" opacity="0.2"/>
+              <path d="M14 4L17 10H24L18.5 14.5L20.5 21L14 17L7.5 21L9.5 14.5L4 10H11L14 4Z" stroke="#29B4A3" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold text-ink dark:text-ink-dark mb-2.5">Community First</h3>
+          <p class="text-sm leading-relaxed text-muted dark:text-muted-dark">
+            We support local families and give back to the community. Every
+            purchase helps sustain local agriculture.
+          </p>
+        </div>
+      </StaggerItem>
+    </StaggerContainer>
+
+    <!-- Stats row -->
+    <AnimateIn client:load preset="fadeUp" delay={0.2}>
+      <div
+        class={cn(
+          'flex flex-col sm:flex-row items-center justify-center gap-6 sm:gap-12',
+          'pt-9 border-t-[1.5px] border-border-soft dark:border-border-dark'
+        )}
+      >
+        <div class="flex flex-col items-center gap-1.5">
+          <span class="text-4xl font-bold text-accent-teal leading-none">500+</span>
+          <span class="text-[13px] font-medium text-muted dark:text-muted-dark">Happy Customers</span>
+        </div>
+        <div class="w-10 h-[1.5px] sm:w-[1.5px] sm:h-10 bg-border-soft dark:bg-border-dark rounded-full hidden sm:block"></div>
+        <div class="w-10 h-[1.5px] bg-border-soft dark:bg-border-dark rounded-full sm:hidden"></div>
+        <div class="flex flex-col items-center gap-1.5">
+          <span class="text-4xl font-bold text-accent-teal leading-none">50+</span>
+          <span class="text-[13px] font-medium text-muted dark:text-muted-dark">Produce Varieties</span>
+        </div>
+        <div class="w-10 h-[1.5px] sm:w-[1.5px] sm:h-10 bg-border-soft dark:bg-border-dark rounded-full hidden sm:block"></div>
+        <div class="w-10 h-[1.5px] bg-border-soft dark:bg-border-dark rounded-full sm:hidden"></div>
+        <div class="flex flex-col items-center gap-1.5">
+          <span class="text-4xl font-bold text-accent-teal leading-none">3</span>
+          <span class="text-[13px] font-medium text-muted dark:text-muted-dark">Years of Harvest</span>
+        </div>
+      </div>
+    </AnimateIn>
+  </div>
+</section>

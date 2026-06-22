@@ -1,0 +1,144 @@
+---
+import { cn } from '@/lib/cn';
+import HeroIllustration from './HeroIllustration.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import AnimateIn from './ui/AnimateIn.tsx';
+---
+
+<section
+  id="home"
+  class={cn(
+    'min-h-screen p-4 sm:p-8',
+    'flex items-stretch justify-center relative overflow-hidden',
+    'bg-canvas dark:bg-canvas-dark',
+    'transition-colors duration-500'
+  )}
+>
+  <div
+    class={cn(
+      'w-full max-w-[1280px]',
+      'bg-surface dark:bg-surface-dark',
+      'border-2 border-white dark:border-border-dark',
+      'rounded-[40px] sm:rounded-[28px] lg:rounded-[40px]',
+      'p-6 sm:p-8 lg:p-16',
+      'relative z-[1]',
+      'transition-colors duration-500'
+    )}
+  >
+    <!-- Inline navbar (static, inside hero card) -->
+    <nav class="flex items-center justify-between h-20 mb-12">
+      <a href="#home" class="flex items-center gap-3 no-underline">
+        <span class="flex items-center justify-center w-8 h-8 rounded-full bg-teal-light text-white text-base font-bold">
+          R
+        </span>
+        <span class="text-xl font-bold text-accent-teal tracking-tight">Rooted</span>
+      </a>
+      <div class="flex items-center gap-8">
+        <ul class="flex items-center gap-8 list-none m-0 p-0">
+          <li>
+            <a
+              href="#home"
+              class="hero-nav-link text-sm font-semibold text-ink dark:text-ink-dark no-underline relative transition-opacity duration-200 hover:opacity-75 active"
+            >Home</a>
+          </li>
+          <li>
+            <a
+              href="#about"
+              class="hero-nav-link text-sm font-semibold text-ink dark:text-ink-dark no-underline relative transition-opacity duration-200 hover:opacity-75"
+            >About</a>
+          </li>
+          <li>
+            <a
+              href="#contact"
+              class="hero-nav-link text-sm font-semibold text-ink dark:text-ink-dark no-underline relative transition-opacity duration-200 hover:opacity-75"
+            >Contact Us</a>
+          </li>
+        </ul>
+        <ThemeToggle />
+      </div>
+    </nav>
+
+    <!-- Hero content -->
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,450px)_1fr] gap-12 items-center">
+      <AnimateIn client:load preset="fadeRight" delay={0.2} duration={0.8}>
+        <div class="max-w-[450px] lg:max-w-[450px] max-lg:text-center">
+          <h1
+            class={cn(
+              'text-4xl sm:text-[44px] lg:text-[56px] font-bold leading-[1.1]',
+              'tracking-[-1px] mb-6'
+            )}
+          >
+            <span class="text-ink dark:text-ink-dark">Providing</span><br />
+            <span class="text-accent-teal">Fresh Produce</span><br />
+            <span class="text-ink dark:text-ink-dark">Every day</span>
+          </h1>
+          <p class="text-base leading-relaxed text-muted dark:text-muted-dark mb-10">
+            Rooted is a provider of garden produce such as vegetables, fruit, nuts,
+            and others that are directly harvested from our own garden.
+          </p>
+          <a
+            href="#about"
+            class={cn(
+              'inline-flex items-center gap-2',
+              'bg-accent-coral hover:bg-accent-coral-hover text-white',
+              'text-sm font-semibold leading-none',
+              'py-3 px-7 rounded-btn',
+              'no-underline',
+              'transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0'
+            )}
+          >
+            Learn More
+            <span class="text-lg font-bold leading-none mt-[-1px]" aria-hidden="true">›</span>
+          </a>
+        </div>
+      </AnimateIn>
+
+      <AnimateIn client:load preset="fadeLeft" delay={0.4} duration={0.8}>
+        <div class="flex items-center justify-center overflow-visible lg:order-1 max-lg:order-[-1] max-lg:max-w-[400px] max-lg:mx-auto">
+          <HeroIllustration />
+        </div>
+      </AnimateIn>
+    </div>
+  </div>
+
+  <!-- Decorative floating leaves -->
+  <div
+    class="absolute top-5 left-6 pointer-events-none z-0 animate-[floatLeaf_4s_ease-in-out_infinite]"
+    style="--leaf-rotation: -20deg;"
+    aria-hidden="true"
+  >
+    <svg width="40" height="50" viewBox="0 0 40 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M20 0 Q35 18 20 45 Q5 18 20 0" fill="#29B4A3" opacity="0.25" />
+      <line x1="20" y1="2" x2="20" y2="42" stroke="#29B4A3" stroke-width="1" opacity="0.2" />
+    </svg>
+  </div>
+  <div
+    class="absolute bottom-6 right-8 pointer-events-none z-0 animate-[floatLeaf_4s_ease-in-out_infinite]"
+    style="--leaf-rotation: 25deg;"
+    aria-hidden="true"
+  >
+    <svg width="35" height="45" viewBox="0 0 35 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17 0 Q32 16 17 42 Q2 16 17 0" fill="#F5A06A" opacity="0.2" />
+      <line x1="17" y1="2" x2="17" y2="40" stroke="#D4884E" stroke-width="1" opacity="0.15" />
+    </svg>
+  </div>
+</section>
+
+<style>
+  /* Active hero nav link indicator */
+  .hero-nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: var(--color-accent-teal);
+    border-radius: 1px;
+  }
+
+  @keyframes floatLeaf {
+    0%, 100% { transform: translateY(0) rotate(var(--leaf-rotation, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--leaf-rotation, 0deg)); }
+  }
+</style>

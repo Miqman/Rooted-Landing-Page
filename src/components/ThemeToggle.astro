@@ -1,0 +1,55 @@
+---
+import { cn } from '@/lib/cn';
+---
+
+<button
+  class={cn(
+    'theme-toggle-btn',
+    'relative flex items-center justify-center w-10 h-10 rounded-full',
+    'bg-surface border-2 border-white',
+    'dark:bg-card-dark dark:border-border-dark',
+    'transition-all duration-300 ease-in-out',
+    'hover:scale-110 active:scale-95',
+    'cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent-teal/40'
+  )}
+  aria-label="Toggle theme"
+>
+  <!-- Sun icon (visible in dark mode) -->
+  <svg
+    class="w-5 h-5 text-accent-coral hidden dark:block transition-transform duration-300"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    stroke-width="2"
+  >
+    <circle cx="12" cy="12" r="5" />
+    <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+  </svg>
+
+  <!-- Moon icon (visible in light mode) -->
+  <svg
+    class="w-5 h-5 text-ink block dark:hidden transition-transform duration-300"
+    fill="none"
+    viewBox="0 0 24 24"
+    stroke="currentColor"
+    stroke-width="2"
+  >
+    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+  </svg>
+</button>
+
+<script>
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.classList.toggle('dark');
+    localStorage.setItem('theme', isDark ? 'dark' : 'light');
+  }
+
+  // Use event delegation on document to handle clicks on any theme-toggle-btn
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.closest('.theme-toggle-btn')) {
+      toggleTheme();
+    }
+  });
+</script>

@@ -1,0 +1,202 @@
+---
+import { cn } from '@/lib/cn';
+import AnimateIn from './ui/AnimateIn.tsx';
+---
+
+<section
+  id="contact"
+  class={cn(
+    'px-4 sm:px-6 lg:px-8 pb-16',
+    'flex justify-center',
+    'bg-canvas dark:bg-canvas-dark',
+    'transition-colors duration-500'
+  )}
+>
+  <div
+    class={cn(
+      'w-full max-w-[1280px]',
+      'bg-surface dark:bg-surface-dark',
+      'border-2 border-white dark:border-border-dark',
+      'rounded-[40px] sm:rounded-[28px] lg:rounded-[40px]',
+      'p-8 sm:p-10 lg:p-20',
+      'transition-colors duration-500'
+    )}
+  >
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-start">
+      <!-- Left: Info -->
+      <AnimateIn client:load preset="fadeRight" duration={0.7}>
+        <div>
+          <span
+            class={cn(
+              'inline-block text-xs font-semibold uppercase tracking-[2px]',
+              'text-accent-teal bg-accent-teal/10',
+              'px-4 py-1.5 rounded-btn mb-5'
+            )}
+          >
+            Contact Us
+          </span>
+          <h2 class="text-3xl sm:text-[34px] lg:text-[42px] font-bold leading-[1.15] tracking-[-0.8px] mb-4">
+            <span class="text-ink dark:text-ink-dark">Get in</span>
+            <span class="text-accent-teal"> Touch</span>
+          </h2>
+          <p class="text-base leading-relaxed text-muted dark:text-muted-dark mb-9">
+            Have a question about our produce, delivery, or anything else?
+            We'd love to hear from you. Drop us a message and we'll get back to
+            you as soon as possible.
+          </p>
+
+          <div class="flex flex-col gap-6">
+            <!-- Address -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 min-w-[44px] rounded-xl bg-border-soft dark:bg-border-dark flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M10 2C6.13 2 3 5.13 3 9C3 14.25 10 18 10 18C10 18 17 14.25 17 9C17 5.13 13.87 2 10 2Z" stroke="#29B4A3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="10" cy="9" r="2.5" stroke="#29B4A3" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-xs font-semibold text-muted dark:text-muted-dark uppercase tracking-wider mb-0.5">Address</span>
+                <span class="block text-[15px] font-medium text-ink dark:text-ink-dark">123 Garden Lane, Greenfield Village</span>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 min-w-[44px] rounded-xl bg-border-soft dark:bg-border-dark flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 5.5C3 4.67 3.67 4 4.5 4H15.5C16.33 4 17 4.67 17 5.5V14.5C17 15.33 16.33 16 15.5 16H4.5C3.67 16 3 15.33 3 14.5V5.5Z" stroke="#F38B7D" stroke-width="1.5"/>
+                  <path d="M3 6L10 11L17 6" stroke="#F38B7D" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-xs font-semibold text-muted dark:text-muted-dark uppercase tracking-wider mb-0.5">Email</span>
+                <span class="block text-[15px] font-medium text-ink dark:text-ink-dark">hello@rooted.garden</span>
+              </div>
+            </div>
+
+            <!-- Phone -->
+            <div class="flex items-start gap-4">
+              <div class="w-11 h-11 min-w-[44px] rounded-xl bg-border-soft dark:bg-border-dark flex items-center justify-center">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 4.5C3 3.67 3.67 3 4.5 3H7.5L9 7L7 8.5C7 8.5 8.5 11.5 11.5 13L13 11L17 12.5V15.5C17 16.33 16.33 17 15.5 17C8.5 17 3 11.5 3 4.5Z" stroke="#452846" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <span class="block text-xs font-semibold text-muted dark:text-muted-dark uppercase tracking-wider mb-0.5">Phone</span>
+                <span class="block text-[15px] font-medium text-ink dark:text-ink-dark">+62 812 3456 7890</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </AnimateIn>
+
+      <!-- Right: Form -->
+      <AnimateIn client:load preset="fadeLeft" delay={0.2} duration={0.7}>
+        <div
+          class={cn(
+            'bg-white dark:bg-card-dark',
+            'border-[1.5px] border-border-soft dark:border-border-dark',
+            'rounded-[28px] sm:rounded-[20px] lg:rounded-[28px]',
+            'p-7 sm:p-6 lg:p-10'
+          )}
+        >
+          <form class="contact-form flex flex-col gap-5">
+            <div class="flex flex-col gap-2">
+              <label for="name" class="text-[13px] font-semibold text-ink dark:text-ink-dark">Full Name</label>
+              <input
+                type="text"
+                id="name"
+                name="name"
+                placeholder="Your full name"
+                required
+                class={cn(
+                  'w-full font-sans text-sm text-ink dark:text-ink-dark',
+                  'bg-surface dark:bg-surface-dark',
+                  'border-[1.5px] border-border-soft dark:border-border-dark',
+                  'rounded-input py-3.5 px-4.5',
+                  'outline-none transition-all duration-200',
+                  'focus:border-accent-teal focus:ring-3 focus:ring-accent-teal/10',
+                  'placeholder:text-muted/70 dark:placeholder:text-muted-dark/70'
+                )}
+              />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="email" class="text-[13px] font-semibold text-ink dark:text-ink-dark">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+                class={cn(
+                  'w-full font-sans text-sm text-ink dark:text-ink-dark',
+                  'bg-surface dark:bg-surface-dark',
+                  'border-[1.5px] border-border-soft dark:border-border-dark',
+                  'rounded-input py-3.5 px-4.5',
+                  'outline-none transition-all duration-200',
+                  'focus:border-accent-teal focus:ring-3 focus:ring-accent-teal/10',
+                  'placeholder:text-muted/70 dark:placeholder:text-muted-dark/70'
+                )}
+              />
+            </div>
+            <div class="flex flex-col gap-2">
+              <label for="message" class="text-[13px] font-semibold text-ink dark:text-ink-dark">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Tell us what you need..."
+                rows={4}
+                required
+                class={cn(
+                  'w-full font-sans text-sm text-ink dark:text-ink-dark',
+                  'bg-surface dark:bg-surface-dark',
+                  'border-[1.5px] border-border-soft dark:border-border-dark',
+                  'rounded-input py-3.5 px-4.5 resize-y min-h-[100px]',
+                  'outline-none transition-all duration-200',
+                  'focus:border-accent-teal focus:ring-3 focus:ring-accent-teal/10',
+                  'placeholder:text-muted/70 dark:placeholder:text-muted-dark/70'
+                )}
+              ></textarea>
+            </div>
+            <button
+              type="submit"
+              class={cn(
+                'inline-flex items-center justify-center gap-2 w-full',
+                'bg-accent-coral hover:bg-accent-coral-hover text-white',
+                'text-sm font-semibold leading-none',
+                'py-3.5 px-8 rounded-btn',
+                'border-none cursor-pointer',
+                'transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0'
+              )}
+            >
+              Send Message
+              <span class="text-lg font-bold leading-none mt-[-1px]" aria-hidden="true">›</span>
+            </button>
+          </form>
+        </div>
+      </AnimateIn>
+    </div>
+  </div>
+</section>
+
+<script>
+  function initContactForm() {
+    const form = document.querySelector('.contact-form');
+    if (!form) return;
+
+    form.addEventListener('submit', (e: Event) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]') as HTMLButtonElement;
+      btn.textContent = 'Message Sent! ✓';
+      btn.style.backgroundColor = '#29B4A3';
+      setTimeout(() => {
+        btn.innerHTML = 'Send Message <span class="chevron">›</span>';
+        btn.style.backgroundColor = '';
+        (form as HTMLFormElement).reset();
+      }, 2500);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', initContactForm);
+  document.addEventListener('astro:page-load', initContactForm);
+</script>
